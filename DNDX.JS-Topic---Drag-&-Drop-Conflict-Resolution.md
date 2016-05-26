@@ -57,6 +57,6 @@ One more detail is [.nullify()](https://github.com/suewonjp/DNDX.JS/blob/master/
             .onconflict(onConflict)
             .nullify();
 
-Assume that source objects are represented by ".draggable" class and dialog objects are represented by ".ui-dialog" class. The dialogs will respond and accept the source, but won't trigger anything due to configurations by .nullify(). There will be no visual effect or no callback invocation. This will be useful because it will prevent any of unwanted D&D interactions accidentally triggered by some hidden targets behind the dialogs. Notice that **just calling .nullify() is not enough. You still need to implement your conflict resolution callback** as explained earlier.
+Assume that source objects are represented by ".draggable" class and dialog objects are represented by ".ui-dialog" class. The dialogs will respond and accept the source, but won't trigger anything due to configurations by .nullify(). There will be no visual effect or no callback invocation. This will be useful because it will prevent any of unwanted D&D interactions accidentally triggered by some hidden targets behind the dialogs. Notice that **just calling .nullify() is not enough. You still need to implement your conflict resolution callback** so that the dialogs have higher priority.
 
 Please, check out the [demo](http://suewonjp.github.io/DNDX.JS/ "") and [API documentation](https://github.com/suewonjp/DNDX.JS/blob/master/api-docs.md "") for more detail.
