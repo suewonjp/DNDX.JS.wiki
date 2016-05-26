@@ -42,7 +42,9 @@ From the above callback function, $srcObj is a jQuery object for the source, $tg
 1. Otherwise, if either of the targets is the dialog itself, return that.
 1. Otherwise, don't care. Just return the former of the two.
 
-Here, the idea is simple. Whenever a dialog joins the interaction, you just give higher priority to targets on the dialog or dialog itself. Simply specking, the evaluation process depends on applications. If your app has a dialog as an only floating UI element, this sort of simple logic will be sufficient. But the callback might be more complex depending on your application requirements. So strictly speaking, DNDX.JS doesn't provide a general out of box solution. I admit it delegates some work on application side, but it's more flexible in my humble opinion. (And I doubt general solutions exist for this issue)
+Here, the idea is simple. Whenever a dialog joins the interaction, you just give higher priority to targets on the dialog or dialog itself. 
+
+The evaluation process totally depends on your application. If your app has a dialog as an only floating UI element, this sort of simple logic will be sufficient. But the callback might be more complex depending on your application requirements. So strictly speaking, DNDX.JS doesn't provide a general out of box solution. I admit it delegates some work on application side, but it's more flexible in my humble opinion. (And I doubt general solutions exist for this issue)
 
 My open source application, [Civilizer](http://suewonjp.github.io/civilizer/ "") has a highly dynamic page and it has many floating UIs like dialogs, overlay boxes, an editor, tool bars and so on. Of course, I needed to write a lot more complicated evaluation logic. But the good thing is, I can control the situation and my app will less likely make unhappy users when it comes to D&D interactions. 
 
