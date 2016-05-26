@@ -24,9 +24,9 @@ I can tell you that there's no browser or middleware developer that cares about 
 Rather than trying to challenge the issue in a hard way, the idea of DNDX.JS is letting the application side decide whenever conflicts occur. DNDX.JS will detect whether two targets are competing for the interaction with the source, and then it will call a user-provided callback which looks like so:
 
         function onConflict($srcObj, $tgtObj0, $tgtObj1) {
-            // Targets corresponding to "#basic-dialog p" will have the highest priority.
-            if ($tgtObj0.is("#basic-dialog p")) return $tgtObj0;
-            if ($tgtObj1.is("#basic-dialog p")) return $tgtObj1;
+            // Targets corresponding to ".ui-dialog p" will have the highest priority.
+            if ($tgtObj0.is(".ui-dialog p")) return $tgtObj0;
+            if ($tgtObj1.is(".ui-dialog p")) return $tgtObj1;
 
             // ".ui-dialog" will have less but higher priority than others.
             if ($tgtObj0.is(".ui-dialog")) return $tgtObj0;
@@ -36,13 +36,13 @@ Rather than trying to challenge the issue in a hard way, the idea of DNDX.JS is 
             return $tgtObj0;
         }
 
-From the above callback function, $srcObj is a jQuery object for the source, $tgtObj0 and $tgtObj1 are two competing targets. What the callback is supposed to do is evaluating which target has higher priority by application-side requirements and returning such target. Then, the returned target will be chosen as the winner and only it will interact with the source while another competitors don't show up. The evaluation process is not necessarily complicated. What the above code is trying to do is as follows:
+From the above callback function, $srcObj is a jQuery object for the source, $tgtObj0 and $tgtObj1 are two competing targets. What the callback is supposed to do is evaluating which target has higher priority by application-side requirements and returning such target. Then, the returned target will be chosen as the winner and only it will interact with the source while another competitors don't show up. The evaluation process is not necessarily complicated. What the above example code is trying to do is as follows:
 
 1. If either of the targets is an element on the dialog, return that.
 1. Otherwise, if either of the targets is the dialog itself, return that.
 1. Otherwise, don't care. Just return the former of the two.
 
-Here, the idea is simple. Whenever a dialog joins the interaction, you just give higher priority to targets on the dialog or dialog itself. 
+Here, the idea of this particular example is simple. Whenever a dialog joins the interaction, you just give higher priority to targets on the dialog or dialog itself. 
 
 The evaluation process totally depends on your application. If your app has a dialog as an only floating UI element, this sort of simple logic will be sufficient. But the callback might be more complex depending on your application requirements. So strictly speaking, DNDX.JS doesn't provide a general out of box solution. I admit it delegates some work on application side, but it's more flexible in my humble opinion. (And I doubt general solutions exist for this issue)
 
@@ -53,10 +53,10 @@ One detail notice is that the callback may be called more than once because the 
 
 One more detail is [.nullify()](https://github.com/suewonjp/DNDX.JS/blob/master/api-docs.md/#nullify "") method DNDX.JS offers. Let's assume you have a dialog that has nothing to do with any of D&D operations. But as illustrated in the 2nd figure above, it's still problematic if you don't take care. Users would release their mouse button to abort the drag operation on UI elements which they assume are no targets. But when real targets are hidden behind the dialog, an unexpected interaction will be triggered surprisingly. .nullify() is handy for this situation. See the following code.
 
-        dndx(".draggable", ".dialog")
+        dndx(".draggable", ".ui-dialog")
             .onconflict(onConflict)
             .nullify();
 
-Assume that source objects are represented by ".draggable" class and dialog objects are represented by ".dialog" class. The dialogs will respond and accept the source, but won't trigger anything due to configurations by .nullify(). There will be no visual effect or no callback invocation. This will be useful because it will prevent any of unwanted D&D interactions accidentally triggered by some hidden targets behind the dialogs. Notice that **just calling .nullify() is not enough. You still need to implement your conflict resolution callback** as explained earlier.
+Assume that source objects are represented by ".draggable" class and dialog objects are represented by ".ui-dialog" class. The dialogs will respond and accept the source, but won't trigger anything due to configurations by .nullify(). There will be no visual effect or no callback invocation. This will be useful because it will prevent any of unwanted D&D interactions accidentally triggered by some hidden targets behind the dialogs. Notice that **just calling .nullify() is not enough. You still need to implement your conflict resolution callback** as explained earlier.
 
 Please, check out the [demo](http://suewonjp.github.io/DNDX.JS/ "") and [API documentation](https://github.com/suewonjp/DNDX.JS/blob/master/api-docs.md "") for more detail.
