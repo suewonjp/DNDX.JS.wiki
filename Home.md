@@ -1,1 +1,1 @@
-Not ready yet!!!
+Welcome to the DNDX.JS wiki!
