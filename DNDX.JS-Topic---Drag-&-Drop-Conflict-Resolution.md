@@ -10,7 +10,7 @@ However, this is not the case, if your page is highly dynamic, for example, due 
 
 Take a look at the above figure. We have a _dialog_ and a _source_ object being dragged (with red rounding border), and _a target object_ (with red border and black background) partially behind the dialog. The situation is, the source is touching the target behind the dialog (through the dialog!) and it is now ready to accept the source. If the user releases the mouse, the target behind the dialog will happily invoke your domain logic (such as adding/removing items or redirecting to another page and so on). This looks a  bit awkward...
 
-You may expect somebody (the browser? or middleware like jQuery UI Draggable/Droppable?) to sort the elements in the direction from the monitor to the viewer and cleverly figure out which is the most close to him or her so that this kind of awkward situation doesn't happen in the first place. But in reality, nobody cares except application developers like us.
+You may expect somebody (the browser? or middleware like jQuery UI Draggable/Droppable?) to sort the elements in the direction from the monitor to the viewer and cleverly figure out which is the closest to him or her so that this kind of awkward situation doesn't happen in the first place. But in reality, nobody cares except application developers like us.
 
 Still, the situation doesn't look that serious though. Most D&D interactions implement a visual cue to tell the user that the source is overlapping the target enough and the drop operation is available. So the user may likely realize what is going on by the visual effect and won't drop the source to the wrong target. OK, then, look at the next figure.
 
