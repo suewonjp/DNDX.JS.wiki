@@ -6,13 +6,13 @@ First of all, in Web graphics, when do multiple objects simultaneously come to i
 However, this is not the case, if your page is highly dynamic, especially due to some design principles such as [SPA (Single Page Application)](http://cordova.apache.org/docs/en/latest/guide/next/index.html#link-2 ""). Dialogs or floating photo boxes or any other elements of CSS style { position : fixed } might be placed on top of other elements. Some Web applications (such as my open source Personal Knowledge Management tool, [Civilizer](http://suewonjp.github.io/civilizer/ "")) have D&D interactions with elements on dialogs or floating editors. Most of time, those floating UIs can be freely moved by the user, and cover other D&D target elements partially or entirely.
 
 #### More detail about the issue
-[[https://github.com/suewonjp/DNDX.JS/blob/master/img/cr-part-hidden.png|alt=partially-hidden-target]]
+[[https://github.com/suewonjp/DNDX.JS/blob/gh-pages/img/cr-part-hidden.png|alt=partially-hidden-target]]
 
 Take a look at the above figure. We have a _dialog_ and a _source_ object being dragged (with red rounding borders), and _a target object_ (with red border and black background) partially behind the dialog. The situation is, the source is touching the target behind the dialog (through the dialog!) and that target is ready to accept the source. If the user releases the mouse, the target behind the dialog will happily invoke your domain logic (such as adding/removing items or redirecting to another page and so on). This looks a  bit awkward...
 
 Still, the situation doesn't look that serious though. Most D&D interactions implement a visual cue to tell the user that the source is enough overlapping the target so that the drop operation is available. So the user may likely realize what is going on by that visual effect and won't drop the source to the wrong target. OK, then, look at the next figure.
 
-[[https://github.com/suewonjp/DNDX.JS/blob/master/img/cr-most-hidden.png|alt=mostly-hidden-target]]
+[[https://github.com/suewonjp/DNDX.JS/blob/gh-pages/img/cr-most-hidden.png|alt=mostly-hidden-target]]
 
 Now the dialog is hiding most of the target (you can barely see a small bit of the borders). The user will more likely miss the object behind, and release the mouse by accident (or intentionally, to abort the drag), the drop event fires, your domain logic (for the wrong target) gets called, and then, he or she will get surprised (maybe, a lot) by that unexpected behavior of your application. An almost invisible object responds to the Drag & Drop interaction accidentally and many users can't be aware what the heck is going on.
 
