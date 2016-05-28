@@ -31,6 +31,7 @@ DNDX.JS provides built-in visual cues as follows.
  - "Exterior"
  - "Underline"
  - "Arrow"
+ - "Nothing" (indicating no visual cue at all)
 
 Just by passing one of the above strings as the parameter to .visualcue() method, you can add a decent visual effect to your Drag & Drop interaction. It's simple.
 
