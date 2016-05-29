@@ -91,6 +91,8 @@ Following parameters will be given at the invocation of the callback:
 
 Mostly, what you do is applying CSS styles to the target objects as demonstrated at the above example code. That will be the most simple and easy way. When you want to make your effects configurable by means of external parameters or show some rare visual effects that cannot be achieved so easily by CSS (such as effects using HTML5 Canvas API, ...), you need to implement some JavaScript code to achieve your goal and call it from the callback.
 
+Note that several graphics effects implemented by DNDX.JS are reusable as components. You can make use of [those utility methods](https://github.com/suewonjp/DNDX.JS/blob/master/misc-docs.md "") whenever you think they fit your own visual cues.
+
 #### Visual Cue for Source objects
 Most of visual cues are involved with target objects, however, for some use cases, you may need to give some special appearances to the source object. The following additional events will provide you the proper timing for that.
 
